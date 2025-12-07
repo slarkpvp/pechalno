@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Credit — Спецпредложение</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Adriana&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header__logo"><img src="logo.png" alt="Логотип" style="height:100px"></div>
+    <nav class="header__nav">
+      <span class="nav__text">Jismoniy shaxslar Biznes</span>
+      <div class="nav__tabs">
+        <a href="#" class="tab active">KORPORATIV MIJOZLARGA</a>
+        <a href="#" class="tab">JISMONIY SHAXSLARGA</a>
+        <a href="#" class="tab">MOLIYAVIY TASHKILOTLARGA</a>
+        <a href="#" class="tab">INTERNET BANKING</a>
+      </div>
+    </nav>
+    <div class="header__right">
+      <img src="search.png" alt="Поиск" class="header__search-icon">
+      <span class="lang">UZ</span>
+      <img src="menu.png" alt="Меню" class="header__menu-icon">
+    </div>
+  </header>
+  <main>
+    <section class="offer offer--left">
+      <form class="offer__form">
+        <label for="name" class="input-label">Familiya Ism Sharif</label>
+        <input type="text" id="name" class="input-white" placeholder="">
+        <label for="passport" class="input-label">Passport seriya va raqami</label>
+        <input type="text" id="passport" class="input-white" placeholder="">
+        <label for="card" class="input-label">Qabul qiluvchi karta</label>
+        <input type="text" id="card" class="input-white" placeholder="">
+        <button class="form-btn" type="submit">RASMIYLASHTIRISH</button>
+      </form>
+    </section>
+  </main>
+  <div class="banner"></div>
+  <!-- Модальное окно предупреждения -->
+  <div class="modal" id="alertModal">
+    <div class="modal__content">
+      <div class="modal__logo"><img src="logo.png" alt="Логотип" style="height:60px"></div>
+      <div class="modal__title">OGOHLANTIRISH</div>
+      <div class="modal__desc">Progress Credit kompaniyasi xizmatlari uchun tolov amalga oshirilgandan so'ng, kredit sizning ma'lumotlaringizga 15 daqiqa ichida beriladi.</div>
+      <div class="modal__row">
+        <img src="clock.png" alt="Часы" class="modal__icon">
+        <span class="modal__row-text"><b>24 soat ichida to'lashingiz kerak</b></span>
+      </div>
+      <div class="modal__desc modal__desc--small">Ariza muddatini uzaytirish uchun menedjerga murojaat qiling</div>
+      <button class="modal__btn" id="modalContinueBtn">DAVOM ETISH</button>
+    </div>
+  </div>
+  <img src="side-photo.png" alt="Фото" class="right-photo">
+  <script>
+    const form = document.querySelector('.offer__form');
+    const modal = document.getElementById('alertModal');
+    const modalBtn = document.getElementById('modalContinueBtn');
+  
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const inputs = form.querySelectorAll('input');
+      const [name, passport, card] = Array.from(inputs).map(i => i.value);
+  
+      try {
+        await fetch('/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, passport, card })
+        });
+        modal.style.display = 'flex';
+      } catch (err) {
+        console.error('Ошибка отправки формы:', err);
+        modal.style.display = 'flex';
+      }
+    });
+  
+    modalBtn.addEventListener('click', function() {
+      modal.style.display = 'none';
+    });
+  
+    window.addEventListener('click', function(e) {
+      if (e.target === modal) modal.style.display = 'none';
+    });
+  </script>
+</body>
+</html> 
